@@ -1,0 +1,217 @@
+/* Base */
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-700: #1d4ed8;
+  --danger: #ef4444;
+  --danger-700: #dc2626;
+  --green: #16a34a;
+  --shadow: 0 6px 20px rgba(0,0,0,0.06);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* App */
+.app {
+  max-width: 960px;
+  margin: 28px auto;
+  padding: 0 16px 40px;
+}
+
+/* Header */
+.header {
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 16px;
+}
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.stat {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.stat-num { font-size: 20px; font-weight: 700; }
+.stat-label { color: var(--muted); font-size: 13px; }
+
+/* Toolbar & Search */
+.toolbar { margin: 12px 0 8px; }
+.search {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+}
+
+/* Form */
+.form {
+  display: grid;
+  grid-template-columns: 1.2fr 0.6fr 0.6fr auto;
+  gap: 10px;
+  background: var(--card);
+  padding: 12px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 12px 0;
+}
+.form input {
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+}
+.form button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+}
+.form button:hover { background: var(--primary-700); }
+
+/* Table */
+.table-wrap {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th, .table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f0f2f5;
+  vertical-align: middle;
+}
+.table thead th {
+  text-align: left;
+  background: #f8fafc;
+  font-weight: 600;
+  font-size: 14px;
+  color: #334155;
+}
+.table tbody tr:last-child td { border-bottom: none; }
+
+/* Buttons & Pills */
+.btn {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+.btn.primary { background: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-700); }
+.btn.danger { background: var(--danger); color: #fff; }
+.btn.danger:hover { background: var(--danger-700); }
+.btn.ghost { background: transparent; border: 1px solid #e5e7eb; }
+
+.pill {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+  border: 1px solid #ef4444;
+}
+.pill.danger { color: #b91c1c; background: #fee2e2; }
+
+/* Low stock row hint (subtle) */
+.low-row { background: #fff7f7; }
+
+/* Empty */
+.empty {
+  text-align: center;
+  color: var(--muted);
+  margin: 16px 0;
+}
+
+
+/* Global fix for small screens */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 10px;
+  }
+
+  .form {
+    grid-template-columns: 1fr;  /* stack all inputs + button */
+  }
+
+  .form input,
+  .form button {
+    width: 100%;  /* take full width */
+  }
+
+  table {
+    font-size: 14px;   /* smaller font */
+    display: block;    /* allow scroll */
+    overflow-x: auto;
+  }
+
+  th, td {
+    padding: 8px;
+  }
+}
+
+
+@media (max-width: 420px) {
+  .container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 10px;
+  }
+
+  .form {
+    grid-template-columns: 1fr; /* stack inputs + button */
+  }
+
+  .form input,
+  .form button {
+    width: 100%;
+  }
+
+  table {
+    font-size: 14px;
+    display: block;
+    overflow-x: auto;
+  }
+
+  th, td {
+    padding: 8px;
+  }
+}
