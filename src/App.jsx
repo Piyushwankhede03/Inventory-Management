@@ -1,117 +1,101 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Header from "./components/Header";
 import ProductForm from "./components/ProductForm";
 import ProductList from "./components/ProductList";
 
-// Simple id generator
-const makeId = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
+// Generate unique ID
+const generateId = () => Math.random().toString(36).substr(2, 9);
 
-// Initial seed (used once if nothing in localStorage)
-const SEED = [
-  { id: makeId(), name: "Laptop", price: 60000, quantity: 10 },
-  { id: makeId(), name: "Mouse", price: 500, quantity: 3 },   // low stock example
-  { id: makeId(), name: "Keyboard", price: 1500, quantity: 7 }
+// Seed products
+const initialProducts = [
+  { id: generateId(), name: "Laptop", price: 60000, quantity: 10 },
+  { id: generateId(), name: "Mouse", price: 500, quantity: 3 },
+  { id: generateId(), name: "Keyboard", price: 1500, quantity: 7 },
 ];
 
+// Initialize products from localStorage
+const getInitialProducts = () => {
+  try {
+    const stored = localStorage.getItem("products");
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch (error) {
+    console.log("Error reading localStorage:", error);
+  }
+  return initialProducts;
+};
+
 export default function App() {
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState(getInitialProducts());
   const [search, setSearch] = useState("");
 
-  // Load from localStorage once
-  useEffect(() => {
-    const raw = localStorage.getItem("products");
-    if (!raw) {
-      setProducts(SEED);
-    } else {
-      try {
-        setProducts(JSON.parse(raw));
-      } catch {
-        setProducts(SEED);
-      }
-    }
-  }, []);
-
-  // Persist to localStorage whenever products change
+  // Save products to localStorage whenever changed
   useEffect(() => {
     localStorage.setItem("products", JSON.stringify(products));
   }, [products]);
 
-  // Add
-  const addProduct = (data) => {
-    setProducts(prev => [...prev, { ...data, id: makeId() }]);
+  // Add product
+  const addProduct = (product) => {
+    setProducts([...products, { ...product, id: generateId() }]);
   };
 
-  // Update
-  const updateProduct = (id, patch) => {
-    setProducts(prev => prev.map(p => (p.id === id ? { ...p, ...patch } : p)));
+  // Update product
+  const updateProduct = (id, updated) => {
+    setProducts(products.map(p => (p.id === id ? { ...p, ...updated } : p)));
   };
 
-  // Delete (with simple confirm)
+  // Delete product
   const deleteProduct = (id) => {
     const item = products.find(p => p.id === id);
     if (window.confirm(`Delete "${item?.name}"?`)) {
-      setProducts(prev => prev.filter(p => p.id !== id));
+      setProducts(products.filter(p => p.id !== id));
     }
   };
 
-  // Derived: filtered list
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return products;
-    return products.filter(p => p.name.toLowerCase().includes(q));
-  }, [products, search]);
+  // Filter products based on search
+  const filteredProducts = products.filter(p =>
+    p.name.toLowerCase().includes(search.toLowerCase())
+  );
 
-  // Derived: stats
-  const stats = useMemo(() => {
-    const totalItems = products.length;
-    const totalValue = products.reduce((sum, p) => sum + p.price * p.quantity, 0);
-    const lowStock = products.filter(p => p.quantity < 5).length;
-    return { totalItems, totalValue, lowStock };
-  }, [products]);
+  // Stats
+  const totalProducts = products.length;
+  const totalValue = products.reduce((sum, p) => sum + p.price * p.quantity, 0);
+  const lowStockCount = products.filter(p => p.quantity < 5).length;
 
   return (
-    <div className="app">
+    <div className="container">
       <Header />
 
       {/* Stats */}
       <div className="stats">
-        <div className="stat">
-          <div className="stat-num">{stats.totalItems}</div>
-          <div className="stat-label">Total Products</div>
-        </div>
-        <div className="stat">
-          <div className="stat-num">₹{stats.totalValue.toLocaleString()}</div>
-          <div className="stat-label">Total Stock Value</div>
-        </div>
-        <div className="stat">
-          <div className="stat-num">{stats.lowStock}</div>
-          <div className="stat-label">Low Stock (&lt; 5)</div>
-        </div>
+        <div>Total Products: {totalProducts}</div>
+        <div>Total Value: ₹{totalValue.toLocaleString()}</div>
+        <div>Low Stock (&lt;5): {lowStockCount}</div>
       </div>
 
-      {/* Add form */}
+      {/* Add Product Form */}
       <ProductForm onAdd={addProduct} />
 
       {/* Search */}
-      <div className="toolbar">
+      <div className="search-container">
         <input
           className="search"
-          placeholder="Search products by name..."
+          placeholder="Search products..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
 
-      {/* Table */}
+      {/* Product Table */}
       <ProductList
-        products={filtered}
+        products={filteredProducts}
         onUpdate={updateProduct}
         onDelete={deleteProduct}
       />
 
-      {filtered.length === 0 && (
-        <div className="empty">No products match your search.</div>
-      )}
+      {filteredProducts.length === 0 && <div>No products found.</div>}
     </div>
   );
 }

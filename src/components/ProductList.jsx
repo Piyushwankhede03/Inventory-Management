@@ -7,17 +7,17 @@ export default function ProductList({ products, onUpdate, onDelete }) {
       <table className="table">
         <thead>
           <tr>
-            <th style={{ width: "35%" }}>Name</th>
-            <th style={{ width: "20%" }}>Price (₹)</th>
-            <th style={{ width: "20%" }}>Quantity</th>
-            <th style={{ width: "25%" }}>Actions</th>
+            <th>Name</th>
+            <th>Price (₹)</th>
+            <th>Quantity</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
-          {products.map(p => (
+          {products.map(product => (
             <ProductRow
-              key={p.id}
-              product={p}
+              key={product.id}
+              product={product}
               onUpdate={onUpdate}
               onDelete={onDelete}
             />

@@ -4,19 +4,20 @@ export default function ProductForm({ onAdd }) {
   const [form, setForm] = useState({ name: "", price: "", quantity: "" });
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm(prev => ({ ...prev, [name]: value }));
+    setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!form.name || !form.price || !form.quantity) return;
+
     onAdd({
       name: form.name.trim(),
       price: Number(form.price),
       quantity: Number(form.quantity),
     });
-    setForm({ name: "", price: "", quantity: "" });
+
+    setForm({ name: "", price: "", quantity: "" }); // Reset form
   };
 
   return (
@@ -31,17 +32,17 @@ export default function ProductForm({ onAdd }) {
         name="price"
         type="number"
         placeholder="Price"
+        min="0"
         value={form.price}
         onChange={handleChange}
-        min="0"
       />
       <input
         name="quantity"
         type="number"
         placeholder="Quantity"
+        min="0"
         value={form.quantity}
         onChange={handleChange}
-        min="0"
       />
       <button type="submit">Add Product</button>
     </form>

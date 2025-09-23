@@ -19,7 +19,7 @@ export default function ProductRow({ product, onUpdate, onDelete }) {
   };
 
   return (
-    <tr className={product.quantity < 5 ? "low-row" : ""}>
+    <tr>
       <td>
         {editing ? (
           <input
@@ -27,10 +27,10 @@ export default function ProductRow({ product, onUpdate, onDelete }) {
             onChange={(e) => setDraft({ ...draft, name: e.target.value })}
           />
         ) : (
-          <div className="name-cell">
+          <div>
             {product.name}
             {product.quantity < 5 && (
-              <span className="pill danger">Low Stock</span>
+              <span className="danger">Low Stock</span>
             )}
           </div>
         )}
@@ -62,13 +62,13 @@ export default function ProductRow({ product, onUpdate, onDelete }) {
       <td>
         {editing ? (
           <>
-            <button className="btn primary" onClick={save}>Save</button>
-            <button className="btn ghost" onClick={() => setEditing(false)}>Cancel</button>
+            <button className="save" onClick={save}>Save</button>
+            <button className="cancel" onClick={() => setEditing(false)}>Cancel</button>
           </>
         ) : (
           <>
-            <button className="btn primary" onClick={() => setEditing(true)}>Edit</button>
-            <button className="btn danger" onClick={() => onDelete(product.id)}>Delete</button>
+            <button className="edit" onClick={() => setEditing(true)}>Edit</button>
+            <button className="delete" onClick={() => onDelete(product.id)}>Delete</button>
           </>
         )}
       </td>
